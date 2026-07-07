@@ -1,0 +1,81 @@
+{
+  "@@locale": "en",
+
+  "playButton": "Play",
+  "@playButton": {"description": "Button to start playing / confirm dialogs"},
+
+  "settingsButton": "Settings",
+  "@settingsButton": {"description": "Button and screen title for the settings screen"},
+
+  "howToPlayTitle": "How to play",
+  "@howToPlayTitle": {"description": "Title of the how-to-play dialog"},
+
+  "ok": "Ok",
+  "@ok": {"description": "Confirmation button label"},
+
+  "howToPlayStep1": "Hold phone landscape facing the describing team.",
+  "@howToPlayStep1": {"description": "First how-to-play instruction"},
+
+  "howToPlayStep2": "Twist phone downwards after guessing correctly.",
+  "@howToPlayStep2": {"description": "Second how-to-play instruction"},
+
+  "howToPlayStep3": "Twist phone upwards to skip.",
+  "@howToPlayStep3": {"description": "Third how-to-play instruction"},
+
+  "soundFx": "Sound FX",
+  "@soundFx": {"description": "Settings toggle label for sound effects"},
+
+  "vibrations": "Vibrations",
+  "@vibrations": {"description": "Settings toggle label for vibrations"},
+
+  "language": "Language",
+  "@language": {"description": "Settings toggle label for app language"},
+
+  "back": "Back",
+  "@back": {"description": "Back button label"},
+
+  "finalScore": "Final Score",
+  "@finalScore": {"description": "Title of the win screen"},
+
+  "playAgain": "Play Again",
+  "@playAgain": {"description": "Button to replay the same category"},
+
+  "correct": "Correct",
+  "@correct": {"description": "Shown briefly when a word is guessed correctly"},
+
+  "pass": "Pass",
+  "@pass": {"description": "Shown briefly when a word is passed/skipped"},
+
+  "placeOnForehead": "Place on forehead",
+  "@placeOnForehead": {"description": "Instruction shown before the round starts"},
+
+  "holdVertical": "Hold vertical",
+  "@holdVertical": {"description": "Instruction shown to reset the phone to vertical"},
+
+  "selectCategory": "Select category",
+  "@selectCategory": {"description": "Title of the category selection screen"},
+
+  "categoryAnimals": "Animals",
+  "categoryFood": "Food",
+  "categoryMovies": "Movies",
+  "categoryScience": "Science",
+  "categoryCountries": "Countries",
+  "categoryFairyTales": "Fairy Tales",
+  "categorySports": "Sports",
+  "categoryBrands": "Brands",
+  "categoryMusic": "Music",
+  "categoryMusicals": "Musicals",
+  "categoryBibleBooks": "Bible Books",
+  "categoryBibleStories": "Bible Stories",
+  "categorySportsLegends": "Sports Legends",
+  "categoryCelebrities": "Celebrities",
+  "categoryTvShows": "TV Shows",
+  "categoryHarryPotter": "Harry Potter",
+  "categoryStarWars": "Star Wars",
+  "categoryHeroesAndVillains": "Heroes and Villains",
+  "categoryHistoricalFigures": "Historical Figures",
+  "categoryKaraokeSongs": "Karaoke Songs",
+  "categoryBritishSitcoms": "British Sitcoms",
+  "categoryLiterature": "Literature",
+  "categoryVideoGames": "Video Games"
+}

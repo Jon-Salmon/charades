@@ -14,4 +14,10 @@ abstract class SettingsPersistence {
   Future<bool> getHasSeenHowToPlay({required bool defaultValue});
 
   Future<void> saveHasSeenHowToPlay(bool value);
+
+  /// Returns the saved language code (e.g. `en`, `de`), or `null` if the
+  /// user has never picked one (in which case the device locale is used).
+  Future<String?> getLanguageCode();
+
+  Future<void> saveLanguageCode(String languageCode);
 }

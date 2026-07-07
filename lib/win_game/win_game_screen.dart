@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../game_internals/score.dart';
+import '../l10n/app_localizations.dart';
 import '../style/my_button.dart';
 import '../style/palette.dart';
 import '../style/responsive_screen.dart';
@@ -18,6 +19,7 @@ class WinGameScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.watch<Palette>();
+    final l10n = AppLocalizations.of(context)!;
 
     const gap = SizedBox(height: 10);
 
@@ -28,9 +30,9 @@ class WinGameScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             gap,
-            const Center(
+            Center(
               child: Text(
-                'Final Score',
+                l10n.finalScore,
                 style: TextStyle(fontFamily: 'Permanent Marker', fontSize: 42),
               ),
             ),
@@ -67,15 +69,15 @@ class WinGameScreen extends StatelessWidget {
             MyButton(
               onPressed: () {
                 GoRouter.of(context)
-                    .replace('/play/session/${score.category.name}', extra: score.items.map((e) => e.word).toList());
+                    .replace('/play/session/${score.category.id}', extra: score.items.map((e) => e.word).toList());
               },
-              child: const Text('Play Again'),
+              child: Text(l10n.playAgain),
             ),
             MyButton(
               onPressed: () {
                 GoRouter.of(context).go('/play');
               },
-              child: const Text('Back'),
+              child: Text(l10n.back),
             ),
           ],
         ),
