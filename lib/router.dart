@@ -33,8 +33,8 @@ final router = GoRouter(
               GoRoute(
                 path: 'session/:category',
                 pageBuilder: (context, state) {
-                  final categoryName = state.pathParameters['category']!;
-                  final category = gameCategories.singleWhere((e) => e.name == categoryName);
+                  final categoryId = state.pathParameters['category']!;
+                  final category = gameCategories.singleWhere((e) => e.id == categoryId);
 
                   final previouslyUsedWords = state.extra as List<String>?;
 

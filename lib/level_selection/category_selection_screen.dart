@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../how_to_play/how_to_play_dialog.dart';
+import '../l10n/app_localizations.dart';
 import '../settings/settings.dart';
 import '../style/palette.dart';
 import 'category.dart';
@@ -15,6 +16,7 @@ class CategorySelectionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.watch<Palette>();
     final settings = context.watch<SettingsController>();
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: palette.backgroundLevelSelection,
@@ -29,7 +31,7 @@ class CategorySelectionScreen extends StatelessWidget {
                   onTap: () => GoRouter.of(context).pop(),
                   child: Image.asset(
                     'assets/images/back.png',
-                    semanticLabel: 'Back',
+                    semanticLabel: l10n.back,
                   ),
                 ),
                 IconButton(
@@ -40,12 +42,12 @@ class CategorySelectionScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 30),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Center(
                 child: AutoSizeText(
-                  'Select category',
-                  style: TextStyle(fontFamily: 'Permanent Marker', fontSize: 40),
+                  l10n.selectCategory,
+                  style: const TextStyle(fontFamily: 'Permanent Marker', fontSize: 40),
                   maxLines: 1,
                 ),
               ),
@@ -66,7 +68,7 @@ class CategorySelectionScreen extends StatelessWidget {
                           settings.setHasSeenHowToPlay();
                         }
                         if (context.mounted) {
-                          GoRouter.of(context).go('/play/session/${data.name}');
+                          GoRouter.of(context).go('/play/session/${data.id}');
                         }
                       },
                       child: Container(
@@ -82,7 +84,7 @@ class CategorySelectionScreen extends StatelessWidget {
                                 size: 48,
                               ),
                               AutoSizeText(
-                                data.name,
+                                data.name(l10n),
                                 maxLines: 2,
                                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600, height: 1.1),
                                 wrapWords: false,

@@ -13,7 +13,9 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../audio/audio_controller.dart';
 import '../audio/sounds.dart';
 import '../game_internals/score.dart';
+import '../l10n/app_localizations.dart';
 import '../level_selection/category.dart';
+import '../settings/settings.dart';
 import '../style/palette.dart';
 
 enum GameState { initial, playing, passed, skipped, holdVertical }
@@ -54,7 +56,7 @@ class _GameScreenState extends State<GameScreen> {
 
     _score = Score(widget.category);
 
-    widget.category.loadWords().then((value) {
+    widget.category.loadWords(context.read<SettingsController>().locale.value).then((value) {
       _wordsAll = List.from(value);
 
       _words = List.from(_wordsAll);
@@ -198,6 +200,7 @@ class _GameScreenState extends State<GameScreen> {
   @override
   Widget build(BuildContext context) {
     final palette = context.watch<Palette>();
+    final l10n = AppLocalizations.of(context)!;
 
     return StreamBuilder<Object>(
       stream: fsm.onTransition,
@@ -209,20 +212,20 @@ class _GameScreenState extends State<GameScreen> {
         switch (fsm.state) {
           case GameState.passed:
             color = Colors.green;
-            text = "Correct";
+            text = l10n.correct;
             textColor = Colors.white;
             break;
           case GameState.skipped:
             color = Colors.red;
             textColor = Colors.white;
-            text = "Pass";
+            text = l10n.pass;
             break;
           case GameState.initial:
-            text = "Place on forehead";
+            text = l10n.placeOnForehead;
             color = palette.backgroundPlaySession;
             break;
           case GameState.holdVertical:
-            text = "Hold vertical";
+            text = l10n.holdVertical;
             color = palette.backgroundPlaySession;
             break;
           case GameState.playing:
@@ -261,7 +264,7 @@ class _GameScreenState extends State<GameScreen> {
                             onTap: () => GoRouter.of(context).pop(),
                             child: Image.asset(
                               'assets/images/back.png',
-                              semanticLabel: 'Back',
+                              semanticLabel: l10n.back,
                             ),
                           ),
                           StreamBuilder<int>(

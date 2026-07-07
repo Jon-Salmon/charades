@@ -42,4 +42,16 @@ class LocalStorageSettingsPersistence extends SettingsPersistence {
     final prefs = await instanceFuture;
     await prefs.setBool('hasSeenHowToPlay', value);
   }
+
+  @override
+  Future<String?> getLanguageCode() async {
+    final prefs = await instanceFuture;
+    return prefs.getString('languageCode');
+  }
+
+  @override
+  Future<void> saveLanguageCode(String languageCode) async {
+    final prefs = await instanceFuture;
+    await prefs.setString('languageCode', languageCode);
+  }
 }

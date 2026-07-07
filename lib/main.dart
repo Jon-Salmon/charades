@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 
 import 'app_lifecycle/app_lifecycle.dart';
 import 'audio/audio_controller.dart';
+import 'l10n/app_localizations.dart';
 import 'router.dart';
 import 'settings/settings.dart';
 import 'style/palette.dart';
@@ -66,30 +67,39 @@ class MyApp extends StatelessWidget {
         ],
         child: Builder(builder: (context) {
           final palette = context.watch<Palette>();
+          final settings = context.watch<SettingsController>();
 
-          return MaterialApp.router(
-            title: 'Charades',
-            theme: ThemeData.from(
-              colorScheme: ColorScheme.fromSeed(
-                seedColor: palette.darkPen,
-                surface: palette.backgroundMain,
-              ),
-              textTheme: TextTheme(
-                bodyMedium: TextStyle(color: palette.ink),
-              ),
-              useMaterial3: true,
-            ).copyWith(
-              // Make buttons more fun.
-              filledButtonTheme: FilledButtonThemeData(
-                style: FilledButton.styleFrom(
-                  textStyle: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 20,
+          return ValueListenableBuilder<Locale>(
+            valueListenable: settings.locale,
+            builder: (context, locale, child) {
+              return MaterialApp.router(
+                title: 'Charades',
+                locale: locale,
+                supportedLocales: AppLocalizations.supportedLocales,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                theme: ThemeData.from(
+                  colorScheme: ColorScheme.fromSeed(
+                    seedColor: palette.darkPen,
+                    surface: palette.backgroundMain,
+                  ),
+                  textTheme: TextTheme(
+                    bodyMedium: TextStyle(color: palette.ink),
+                  ),
+                  useMaterial3: true,
+                ).copyWith(
+                  // Make buttons more fun.
+                  filledButtonTheme: FilledButtonThemeData(
+                    style: FilledButton.styleFrom(
+                      textStyle: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20,
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-            routerConfig: router,
+                routerConfig: router,
+              );
+            },
           );
         }),
       ),

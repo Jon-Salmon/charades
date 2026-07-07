@@ -23,4 +23,12 @@ class MemoryOnlySettingsPersistence implements SettingsPersistence {
 
   @override
   Future<void> saveHasSeenHowToPlay(bool value) async {}
+
+  String? languageCode;
+
+  @override
+  Future<String?> getLanguageCode() async => languageCode;
+
+  @override
+  Future<void> saveLanguageCode(String languageCode) async => this.languageCode = languageCode;
 }

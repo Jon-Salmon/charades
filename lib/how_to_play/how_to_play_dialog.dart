@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/app_localizations.dart';
 import '../style/palette.dart';
 
 Future showHowToPlayDialog(BuildContext context, {bool fromHelp = false}) async {
@@ -21,18 +22,19 @@ class HowToPlayDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.watch<Palette>();
+    final l10n = AppLocalizations.of(context)!;
 
     return AlertDialog(
       backgroundColor: palette.backgroundSettings,
       title: Text(
-        'How to play',
+        l10n.howToPlayTitle,
         style: TextStyle(fontFamily: "Permanent Marker", fontSize: 30, color: palette.ink),
         textAlign: TextAlign.center,
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(fromHelp ? 'Ok' : 'Play',
+          child: Text(fromHelp ? l10n.ok : l10n.playButton,
               style: TextStyle(fontFamily: "Permanent Marker", fontSize: 20, color: palette.ink)),
         ),
       ],
@@ -47,11 +49,9 @@ class HowToPlayDialog extends StatelessWidget {
             children: [
               ListTile(
                   leading: Transform.rotate(angle: pi / 2, child: const Icon(Icons.phone_android_sharp)),
-                  title: const Text('Hold phone landscape facing the describing team.')),
-              ListTile(
-                  leading: const Icon(Icons.check),
-                  title: const Text('Twist phone downwards after guessing correctly.')),
-              ListTile(leading: const Icon(Icons.skip_next), title: const Text('Twist phone upwards to skip.')),
+                  title: Text(l10n.howToPlayStep1)),
+              ListTile(leading: const Icon(Icons.check), title: Text(l10n.howToPlayStep2)),
+              ListTile(leading: const Icon(Icons.skip_next), title: Text(l10n.howToPlayStep3)),
             ],
           ),
         ),
