@@ -53,17 +53,47 @@ class $AssetsWordsGen {
   /// File path: assets/words/bible_stories.txt
   String get bibleStories => 'assets/words/bible_stories.txt';
 
+  /// File path: assets/words/biology.txt
+  String get biology => 'assets/words/biology.txt';
+
   /// File path: assets/words/brands.txt
   String get brands => 'assets/words/brands.txt';
+
+  /// File path: assets/words/british_cereals.txt
+  String get britishCereals => 'assets/words/british_cereals.txt';
+
+  /// File path: assets/words/british_chocolate_bars.txt
+  String get britishChocolateBars => 'assets/words/british_chocolate_bars.txt';
 
   /// File path: assets/words/british_sit_comms.txt
   String get britishSitComms => 'assets/words/british_sit_comms.txt';
 
+  /// File path: assets/words/british_snacks.txt
+  String get britishSnacks => 'assets/words/british_snacks.txt';
+
   /// File path: assets/words/celebrities.txt
   String get celebrities => 'assets/words/celebrities.txt';
 
+  /// File path: assets/words/chemistry.txt
+  String get chemistry => 'assets/words/chemistry.txt';
+
+  /// File path: assets/words/christmas.txt
+  String get christmas => 'assets/words/christmas.txt';
+
   /// File path: assets/words/contries.txt
   String get contries => 'assets/words/contries.txt';
+
+  /// File path: assets/words/dads_army.txt
+  String get dadsArmy => 'assets/words/dads_army.txt';
+
+  /// File path: assets/words/doctor_who.txt
+  String get doctorWho => 'assets/words/doctor_who.txt';
+
+  /// File path: assets/words/european_capitals.txt
+  String get europeanCapitals => 'assets/words/european_capitals.txt';
+
+  /// File path: assets/words/everyday_actions.txt
+  String get everydayActions => 'assets/words/everyday_actions.txt';
 
   /// File path: assets/words/fairy_tales.txt
   String get fairyTales => 'assets/words/fairy_tales.txt';
@@ -80,11 +110,23 @@ class $AssetsWordsGen {
   /// File path: assets/words/historical_figures.txt
   String get historicalFigures => 'assets/words/historical_figures.txt';
 
+  /// File path: assets/words/hobbies.txt
+  String get hobbies => 'assets/words/hobbies.txt';
+
+  /// File path: assets/words/household_objects.txt
+  String get householdObjects => 'assets/words/household_objects.txt';
+
+  /// File path: assets/words/jobs.txt
+  String get jobs => 'assets/words/jobs.txt';
+
   /// File path: assets/words/karaoke_songs.txt
   String get karaokeSongs => 'assets/words/karaoke_songs.txt';
 
   /// File path: assets/words/literature.txt
   String get literature => 'assets/words/literature.txt';
+
+  /// File path: assets/words/modes_of_transport.txt
+  String get modesOfTransport => 'assets/words/modes_of_transport.txt';
 
   /// File path: assets/words/movies.txt
   String get movies => 'assets/words/movies.txt';
@@ -92,8 +134,20 @@ class $AssetsWordsGen {
   /// File path: assets/words/music.txt
   String get music => 'assets/words/music.txt';
 
+  /// File path: assets/words/musical_instruments.txt
+  String get musicalInstruments => 'assets/words/musical_instruments.txt';
+
   /// File path: assets/words/musicals.txt
   String get musicals => 'assets/words/musicals.txt';
+
+  /// File path: assets/words/nature.txt
+  String get nature => 'assets/words/nature.txt';
+
+  /// File path: assets/words/physics.txt
+  String get physics => 'assets/words/physics.txt';
+
+  /// File path: assets/words/sailing_terms.txt
+  String get sailingTerms => 'assets/words/sailing_terms.txt';
 
   /// File path: assets/words/science.txt
   String get science => 'assets/words/science.txt';
@@ -118,20 +172,38 @@ class $AssetsWordsGen {
     animals,
     bibleBooks,
     bibleStories,
+    biology,
     brands,
+    britishCereals,
+    britishChocolateBars,
     britishSitComms,
+    britishSnacks,
     celebrities,
+    chemistry,
+    christmas,
     contries,
+    dadsArmy,
+    doctorWho,
+    europeanCapitals,
+    everydayActions,
     fairyTales,
     food,
     harryPotter,
     herosAndVillians,
     historicalFigures,
+    hobbies,
+    householdObjects,
+    jobs,
     karaokeSongs,
     literature,
+    modesOfTransport,
     movies,
     music,
+    musicalInstruments,
     musicals,
+    nature,
+    physics,
+    sailingTerms,
     science,
     sports,
     sportsLegends,

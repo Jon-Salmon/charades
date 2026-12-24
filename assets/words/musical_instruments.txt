@@ -1,0 +1,87 @@
+Piano
+Grand piano
+Electric piano
+Keyboard
+Synthesiser
+Pipe organ
+Hammond organ
+Accordion
+Concertina
+Harmonica
+Melodica
+Harpsichord
+Acoustic guitar
+Electric guitar
+Bass guitar
+Twelve-string guitar
+Banjo
+Ukulele
+Mandolin
+Lute
+Sitar
+Harp
+Violin
+Viola
+Cello
+Double bass
+Balalaika
+Dulcimer
+Hurdy-gurdy
+Trumpet
+Cornet
+Bugle
+Trombone
+French horn
+Tuba
+Euphonium
+Sousaphone
+Flugelhorn
+Recorder
+Tin whistle
+Panpipes
+Flute
+Piccolo
+Clarinet
+Bass clarinet
+Oboe
+Bassoon
+Alto saxophone
+Tenor saxophone
+Baritone saxophone
+Bagpipes
+Didgeridoo
+Ocarina
+Kazoo
+Drum kit
+Snare drum
+Bass drum
+Bongo drums
+Conga drums
+Steel pan
+Kettle drums
+Djembe
+Tabla
+Tambourine
+Triangle
+Cymbals
+Gong
+Cowbell
+Maracas
+Castanets
+Woodblock
+Rainstick
+Cabasa
+Guiro
+Claves
+Cajón
+Xylophone
+Marimba
+Glockenspiel
+Vibraphone
+Handbells
+Tubular bells
+Sleigh bells
+Jaw harp
+Kalimba
+Theremin
+Otamatone
