@@ -4,7 +4,12 @@ plugins {
     id "dev.flutter.flutter-gradle-plugin"
 }
 
-def uploadKeystore = System.getenv("ANDROID_UPLOAD_KEYSTORE")
+def keystorePropertiesFile = rootProject.file("key.properties")
+def keystoreProperties = new Properties()
+def hasReleaseSigning = keystorePropertiesFile.isFile()
+if (hasReleaseSigning) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
 
 android {
     namespace = "com.songbookpro.charades"
@@ -27,19 +32,19 @@ android {
     }
 
     signingConfigs {
-        if (uploadKeystore) {
+        if (hasReleaseSigning) {
             release {
-                storeFile = file(uploadKeystore)
-                storePassword = System.getenv("ANDROID_UPLOAD_STORE_PASSWORD")
-                keyAlias = System.getenv("ANDROID_UPLOAD_KEY_ALIAS")
-                keyPassword = System.getenv("ANDROID_UPLOAD_KEY_PASSWORD")
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
             }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = uploadKeystore ? signingConfigs.release : signingConfigs.debug
+            signingConfig = hasReleaseSigning ? signingConfigs.release : signingConfigs.debug
         }
     }
 }
