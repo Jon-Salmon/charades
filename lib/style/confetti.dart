@@ -177,8 +177,8 @@ class _PaperSnipping {
 
   _PaperSnipping({
     required this.frontColor,
-    required Size bounds,
-  }) : _bounds = bounds;
+    required this._bounds,
+  });
 
   void draw(Canvas canvas) {
     if (cosA > 0) {

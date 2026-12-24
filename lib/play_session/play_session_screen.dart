@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 import 'package:simple_fsm/simple_fsm.dart';
@@ -226,7 +226,6 @@ class _GameScreenState extends State<GameScreen> {
             color = palette.backgroundPlaySession;
             break;
           case GameState.playing:
-          default:
             text = _words[_currentWordIndex];
             color = palette.backgroundPlaySession;
             break;
@@ -238,44 +237,45 @@ class _GameScreenState extends State<GameScreen> {
           ),
           child: Scaffold(
             backgroundColor: color,
-            body: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
-              child: Stack(
-                children: [
-                  SafeArea(
-                    child: Center(
-                        child: AutoSizeText(
-                      text,
-                      wrapWords: false,
-                      maxLines: 1,
-                      style: TextStyle(fontSize: 120, fontWeight: FontWeight.bold, color: textColor),
-                    )),
-                  ),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          InkResponse(
-                            onTap: () => GoRouter.of(context).pop(),
-                            child: Image.asset(
-                              'assets/images/back.png',
-                              semanticLabel: 'Back',
+            body: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
+                child: Stack(
+                  children: [
+                    Center(
+                      child: AutoSizeText(
+                        text,
+                        wrapWords: false,
+                        maxLines: 1,
+                        style: TextStyle(fontSize: 120, fontWeight: FontWeight.bold, color: textColor),
+                      ),
+                    ),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            InkResponse(
+                              onTap: () => GoRouter.of(context).pop(),
+                              child: Image.asset(
+                                'assets/images/back.png',
+                                semanticLabel: 'Back',
+                              ),
                             ),
-                          ),
-                          StreamBuilder<int>(
-                              stream: stopwatch.secondTime,
-                              builder: (context, snapshot) {
-                                return Text(snapshot.data == 0 ? "" : snapshot.data.toString(),
-                                    style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold));
-                              }),
-                          SizedBox(),
-                        ],
-                      )
-                    ],
-                  ),
-                ],
+                            StreamBuilder<int>(
+                                stream: stopwatch.secondTime,
+                                builder: (context, snapshot) {
+                                  return Text(snapshot.data == 0 ? "" : snapshot.data.toString(),
+                                      style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold));
+                                }),
+                            SizedBox(),
+                          ],
+                        )
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

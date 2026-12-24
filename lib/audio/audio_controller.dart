@@ -1,8 +1,7 @@
 import 'dart:async';
-import 'dart:math';
 
-import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:logging/logging.dart';
 import 'package:vibration/vibration.dart';
 
@@ -10,160 +9,158 @@ import '../app_lifecycle/app_lifecycle.dart';
 import '../settings/settings.dart';
 import 'sounds.dart';
 
-/// Allows playing music and sound. A facade to `package:audioplayers`.
 class AudioController {
   static final _log = Logger('AudioController');
 
-  /// This is a list of [AudioPlayer] instances which are rotated to play
-  /// sound effects.
-  final List<AudioPlayer> _sfxPlayers;
+  final SoLoud _engine;
+  final List<SoundHandle?> _voices;
+  final Map<SfxType, AudioSource> _sources = {};
+  late final Future<void> _preload;
 
-  int _currentSfxPlayer = 0;
-
-  final Random _random = Random();
+  int _nextVoice = 0;
+  int _playbackGeneration = 0;
+  bool _disposed = false;
+  bool _vibrationsSupported = false;
 
   SettingsController? _settings;
+  AppLifecycleStateNotifier? _lifecycleNotifier;
 
-  ValueNotifier<AppLifecycleState>? _lifecycleNotifier;
-
-  bool? _vibrationsSupported = false;
-
-  /// Creates an instance that plays music and sound.
-  ///
-  /// Use [polyphony] to configure the number of sound effects (SFX) that can
-  /// play at the same time. A [polyphony] of `1` will always only play one
-  /// sound (a new sound will stop the previous one). See discussion
-  /// of [_sfxPlayers] to learn why this is the case.
-  ///
-  /// Background music does not count into the [polyphony] limit. Music will
-  /// never be overridden by sound effects because that would be silly.
-  AudioController({int polyphony = 2})
-      : assert(polyphony >= 1),
-        _sfxPlayers =
-            Iterable.generate(polyphony, (i) => AudioPlayer(playerId: 'sfxPlayer#$i')).toList(growable: false) {
-    unawaited(_preloadSfx());
-    Vibration.hasVibrator().then((value) => _vibrationsSupported = value);
+  /// Allows up to [polyphony] sound effects to overlap. A new effect replaces
+  /// the oldest voice once all slots are in use.
+  AudioController({int polyphony = 2, SoLoud? engine})
+    : assert(polyphony >= 1),
+      _engine = engine ?? SoLoud.instance,
+      _voices = List.filled(polyphony, null) {
+    _preload = _preloadSfx();
+    unawaited(_checkVibrationSupport());
   }
 
-  /// Makes sure the audio controller is listening to changes
-  /// of both the app lifecycle (e.g. suspended app) and to changes
-  /// of settings (e.g. muted sound).
-  void attachDependencies(AppLifecycleStateNotifier lifecycleNotifier, SettingsController settingsController) {
-    _attachLifecycleNotifier(lifecycleNotifier);
-    _attachSettings(settingsController);
+  void attachDependencies(
+    AppLifecycleStateNotifier lifecycleNotifier,
+    SettingsController settingsController,
+  ) {
+    if (_lifecycleNotifier != lifecycleNotifier) {
+      _lifecycleNotifier?.removeListener(_handleAppLifecycle);
+      _lifecycleNotifier = lifecycleNotifier;
+      lifecycleNotifier.addListener(_handleAppLifecycle);
+    }
+
+    if (_settings != settingsController) {
+      _settings?.soundsOn.removeListener(_handleSoundSetting);
+      _settings = settingsController;
+      settingsController.soundsOn.addListener(_handleSoundSetting);
+      _handleSoundSetting();
+    }
   }
 
   void dispose() {
+    _disposed = true;
     _lifecycleNotifier?.removeListener(_handleAppLifecycle);
+    _settings?.soundsOn.removeListener(_handleSoundSetting);
     _stopAllSound();
-    for (final player in _sfxPlayers) {
-      player.dispose();
-    }
+    _sources.clear();
+    unawaited(_engine.deinitAsync().catchError(_logAudioError));
   }
 
-  /// Plays a single sound effect, defined by [type].
-  ///
-  /// The controller will ignore this call when the attached settings'
-  /// [SettingsController.audioOn] is `true` or if its
-  /// [SettingsController.soundsOn] is `false`.
   void playSfx(SfxType type) {
+    if (_disposed) return;
     triggerVibration();
 
-    final soundsOn = _settings?.soundsOn.value ?? false;
-    if (!soundsOn) {
-      _log.fine(() => 'Ignoring playing sound ($type) because sounds are turned off.');
-      return;
+    if (_settings?.soundsOn.value == true && !_inBackground) {
+      unawaited(_playSfx(type, _playbackGeneration));
     }
-
-    _log.fine(() => 'Playing sound: $type');
-    _log.fine(() => '- Chosen filename: ${type.filename}');
-
-    final currentPlayer = _sfxPlayers[_currentSfxPlayer];
-    currentPlayer.play(AssetSource('sfx/${type.filename}'), position: soundTypeToSkip(type));
-    _currentSfxPlayer = (_currentSfxPlayer + 1) % _sfxPlayers.length;
   }
 
   void triggerVibration() {
-    final vibrationsOn = _settings?.vibrationsOn.value ?? false;
-    if (!vibrationsOn) {
-      return;
-    }
-
-    if (_vibrationsSupported == true) {
-      Vibration.vibrate(duration: 100);
+    if (_vibrationsSupported && _settings?.vibrationsOn.value == true) {
+      unawaited(Vibration.vibrate(duration: 100));
     }
   }
 
-  /// Enables the [AudioController] to listen to [AppLifecycleState] events,
-  /// and therefore do things like stopping playback when the game
-  /// goes into the background.
-  void _attachLifecycleNotifier(AppLifecycleStateNotifier lifecycleNotifier) {
-    _lifecycleNotifier?.removeListener(_handleAppLifecycle);
-
-    lifecycleNotifier.addListener(_handleAppLifecycle);
-    _lifecycleNotifier = lifecycleNotifier;
+  Future<void> _checkVibrationSupport() async {
+    try {
+      _vibrationsSupported = await Vibration.hasVibrator();
+    } catch (error, stackTrace) {
+      _log.fine('Vibration is unavailable', error, stackTrace);
+    }
   }
 
-  /// Enables the [AudioController] to track changes to settings.
-  /// Namely, when any of [SettingsController.audioOn],
-  /// [SettingsController.musicOn] or [SettingsController.soundsOn] changes,
-  /// the audio controller will act accordingly.
-  void _attachSettings(SettingsController settingsController) {
-    if (_settings == settingsController) {
-      // Already attached to this instance. Nothing to do.
-      return;
+  Future<void> _preloadSfx() async {
+    try {
+      await _engine.init();
+      for (final type in SfxType.values) {
+        if (_disposed) return;
+        final source = await _engine.loadAsset('assets/sfx/${type.filename}');
+        if (_disposed) return;
+        _sources[type] = source;
+      }
+    } catch (error, stackTrace) {
+      _logAudioError(error, stackTrace);
     }
-
-    // Remove handlers from the old settings controller if present
-    final oldSettings = _settings;
-    if (oldSettings != null) {
-      oldSettings.soundsOn.removeListener(_soundsOnHandler);
-    }
-
-    _settings = settingsController;
-
-    // Add handlers to the new settings controller
-    settingsController.soundsOn.addListener(_soundsOnHandler);
   }
+
+  Future<void> _playSfx(SfxType type, int generation) async {
+    await _preload;
+    if (generation != _playbackGeneration || !_engine.isInitialized) return;
+    final source = _sources[type];
+    if (source == null) return;
+
+    final slot = _nextVoice;
+    _nextVoice = (_nextVoice + 1) % _voices.length;
+    final previous = _voices[slot];
+    _voices[slot] = null;
+
+    SoundHandle? handle;
+    try {
+      if (previous != null) _stopVoice(previous);
+      // Seek before unpausing so that the part before the offset stays silent.
+      handle = _engine.play(
+        source,
+        volume: soundTypeToVolume(type),
+        paused: true,
+      );
+      _voices[slot] = handle;
+      await _engine.seek(handle, soundTypeToSkip(type));
+      if (_voices[slot] == handle) _engine.setPause(handle, false);
+    } catch (error, stackTrace) {
+      if (handle != null && _voices[slot] == handle) {
+        _voices[slot] = null;
+        _stopVoice(handle);
+      }
+      _logAudioError(error, stackTrace);
+    }
+  }
+
+  bool get _inBackground => switch (_lifecycleNotifier?.value) {
+    AppLifecycleState.paused ||
+    AppLifecycleState.detached ||
+    AppLifecycleState.hidden => true,
+    _ => false,
+  };
 
   void _handleAppLifecycle() {
-    switch (_lifecycleNotifier!.value) {
-      case AppLifecycleState.paused:
-      case AppLifecycleState.detached:
-      case AppLifecycleState.hidden:
-        _stopAllSound();
-      case AppLifecycleState.resumed:
-      case AppLifecycleState.inactive:
-        // No need to react to this state change.
-        break;
+    if (_inBackground) _stopAllSound();
+  }
+
+  void _handleSoundSetting() {
+    if (_settings?.soundsOn.value == false) _stopAllSound();
+  }
+
+  void _stopVoice(SoundHandle handle) {
+    if (_engine.getIsValidVoiceHandle(handle)) {
+      unawaited(_engine.stop(handle).catchError(_logAudioError));
     }
-  }
-
-  /// Preloads all sound effects.
-  Future<void> _preloadSfx() async {
-    _log.info('Preloading sound effects');
-    // This assumes there is only a limited number of sound effects in the game.
-    // If there are hundreds of long sound effect files, it's better
-    // to be more selective when preloading.
-    await AudioCache.instance.loadAll(SfxType.values.map((sfx) => 'sfx/${sfx.filename}').toList());
-  }
-
-  void _soundsOnHandler() {
-    for (final player in _sfxPlayers) {
-      if (player.state == PlayerState.playing) {
-        player.stop();
-      }
-    }
-  }
-
-  void _startOrResumeMusic() async {
-    _log.info('Resuming paused music.');
   }
 
   void _stopAllSound() {
-    _log.info('Stopping all sound');
-    for (final player in _sfxPlayers) {
-      player.stop();
+    _playbackGeneration++;
+    _voices.fillRange(0, _voices.length, null);
+    if (_engine.isInitialized) _engine.stopAll();
+  }
+
+  void _logAudioError(Object error, StackTrace stackTrace) {
+    if (!_disposed) {
+      _log.warning('Sound effect operation failed', error, stackTrace);
     }
   }
 }
