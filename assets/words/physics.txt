@@ -1,0 +1,100 @@
+Gravity
+Friction
+Inertia
+Momentum
+Speed
+Velocity
+Acceleration
+Free fall
+Terminal velocity
+Air resistance
+Centripetal force
+Newton's laws
+Action and reaction
+Balanced forces
+Weight
+Mass
+Density
+Pressure
+Buoyancy
+Archimedes' principle
+Centre of gravity
+Lever
+Fulcrum
+Pulley
+Gears
+Inclined plane
+Spring
+Elasticity
+Hooke's law
+Pendulum
+Oscillation
+Resonance
+Vibration
+Simple harmonic motion
+Sound wave
+Echo
+Pitch
+Frequency
+Amplitude
+Wavelength
+Ultrasound
+Doppler effect
+Speed of sound
+Sonic boom
+Vacuum
+Kinetic energy
+Potential energy
+Conservation of energy
+Power
+Joule
+Watt
+Temperature
+Heat transfer
+Conduction
+Convection
+Thermal radiation
+Thermal expansion
+Insulation
+Absolute zero
+Magnet
+Magnetic field
+Electromagnet
+North pole
+South pole
+Compass
+Static electricity
+Electric charge
+Current
+Voltage
+Resistance
+Ohm's law
+Series circuit
+Parallel circuit
+Short circuit
+Fuse
+Battery
+Light bulb
+Resistor
+Electric motor
+Generator
+Transformer
+Solar panel
+Reflection
+Refraction
+Diffraction
+Prism
+Light spectrum
+Rainbow
+Lens
+Focal point
+Total internal reflection
+Fibre optics
+Infrared
+Ultraviolet
+X-rays
+Radio waves
+Speed of light
+Photon
+Relativity
+Black hole

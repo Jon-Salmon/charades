@@ -45,6 +45,27 @@ of course, encouraged to use whatever paradigm, helper package or code generatio
 scheme that you prefer.
 
 
+## Adding a word category
+
+1. Create a UTF-8 text file in `assets/words/` with a snake_case name such as
+   `british_cereals.txt`. Put one clue on each line. Clues can be words or
+   phrases. The game trims surrounding whitespace and skips blank lines.
+2. Aim for 50–100 distinct clues. Prefer familiar, playable entries and stop
+   when the remaining options would make the pack too obscure. For product
+   categories, use products and flavours currently sold in the UK.
+3. Run `fvm dart run build_runner build` from the repo root to regenerate the
+   `Assets.words` getters. Flutter already bundles the entire `assets/words/`
+   directory, so adding a pack requires no change to `pubspec.yaml`.
+4. Add a `GameCategory` to `gameCategories` in
+   [`lib/level_selection/category.dart`](lib/level_selection/category.dart).
+   Give it a unique display name, choose a Material icon, and use the generated
+   getter for `wordsPath`, such as `Assets.words.britishCereals`. The picker uses
+   this list in order. Place broadly familiar packs near the top and specialist
+   packs near the bottom.
+5. Run `fvm flutter run`, choose **Play**, and open the new pack to check that its
+   clues load. Include the text file, the category entry, and the generated
+   asset registry when committing the pack.
+
 ## Building for production
 
 The iOS build targets iOS 15 or later. This command builds the app and opens

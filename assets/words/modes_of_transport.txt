@@ -1,0 +1,100 @@
+Walking
+Running
+Swimming
+Horseback riding
+Bicycle
+Mountain bike
+Tandem bicycle
+Tricycle
+Unicycle
+Electric bicycle
+Cargo bike
+Kick scooter
+Electric scooter
+Skateboard
+Roller skates
+Inline skates
+Ice skates
+Skis
+Snowboard
+Sledge
+Snowmobile
+Wheelchair
+Mobility scooter
+Segway
+Rickshaw
+Tuk-tuk
+Motorbike
+Moped
+Motorbike and sidecar
+Quad bike
+Car
+Electric car
+Convertible
+Limousine
+Taxi
+Minicab
+Campervan
+Motorhome
+Car and caravan
+Minibus
+Single-decker bus
+Double-decker bus
+Coach
+School bus
+Trolleybus
+Articulated bus
+Van
+Pickup truck
+Lorry
+Articulated lorry
+Tractor
+Milk float
+Ambulance
+Fire engine
+Police car
+Golf buggy
+Dune buggy
+Monster truck
+Tank
+Horse and carriage
+Pony and trap
+Dog sled
+Camel ride
+Steam train
+Diesel train
+Electric train
+High-speed train
+Sleeper train
+Underground train
+Tram
+Monorail
+Funicular
+Cable car
+Chairlift
+Aeroplane
+Jumbo jet
+Private jet
+Seaplane
+Glider
+Helicopter
+Hot air balloon
+Airship
+Hang glider
+Paraglider
+Parachute
+Space shuttle
+Rocket
+Ferry
+Hovercraft
+Cruise ship
+Ocean liner
+Cargo ship
+Narrowboat
+Gondola
+Rowing boat
+Canoe
+Kayak
+Sailing boat
+Jet ski
+Submarine

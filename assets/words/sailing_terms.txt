@@ -1,0 +1,100 @@
+Bow
+Stern
+Port
+Starboard
+Hull
+Deck
+Cockpit
+Cabin
+Mast
+Boom
+Bowsprit
+Keel
+Ballast
+Centreboard
+Daggerboard
+Rudder
+Tiller
+Helm
+Porthole
+Hatch
+Bilge
+Bilge pump
+Anchor
+Cleat
+Fairlead
+Winch
+Windlass
+Fender
+Lifebuoy
+Lifejacket
+Mooring buoy
+Pontoon
+Marina
+Berth
+Slipway
+Gangway
+Tender
+Dinghy
+Catamaran
+Trimaran
+Sloop
+Ketch
+Schooner
+Tall ship
+Mainsail
+Jib
+Genoa
+Spinnaker
+Sail cover
+Batten
+Rigging
+Shrouds
+Forestay
+Backstay
+Halyard
+Mainsheet
+Jib sheet
+Mooring line
+Bowline
+Clove hitch
+Reef knot
+Figure-of-eight knot
+Windward
+Leeward
+Heading
+Bearing
+True wind
+Apparent wind
+Gust
+Headwind
+Tailwind
+Close-hauled
+Beam reach
+Broad reach
+Running downwind
+Tacking
+Gybing
+Coming about
+Heaving to
+Reefing
+Trimming the sails
+Hoisting the mainsail
+Furling the jib
+Dropping anchor
+Weighing anchor
+Casting off
+Taking the helm
+Heeling
+Capsizing
+Broaching
+Running aground
+Man overboard
+High tide
+Low tide
+Spring tide
+Neap tide
+Tidal current
+Nautical mile
+Knot
+Regatta
