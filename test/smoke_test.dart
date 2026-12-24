@@ -1,36 +1,48 @@
+import 'package:charades/app_lifecycle/app_lifecycle.dart';
+import 'package:charades/audio/audio_controller.dart';
 import 'package:charades/main.dart';
+import 'package:charades/settings/settings.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class _TestAudioController extends Fake implements AudioController {
+  @override
+  void attachDependencies(
+    AppLifecycleStateNotifier lifecycleNotifier,
+    SettingsController settingsController,
+  ) {}
+
+  @override
+  void dispose() {}
+}
 
 void main() {
-  testWidgets('smoke test', (tester) async {
-    // Build our game and trigger a frame.
-    await tester.pumpWidget(MyApp());
+  testWidgets('opens settings and shows the instructions for a first game', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(
+      MyApp(createAudioController: _TestAudioController.new),
+    );
 
-    // Verify that the 'Play' button is shown.
     expect(find.text('Play'), findsOneWidget);
-
-    // Verify that the 'Settings' button is shown.
-    expect(find.text('Settings'), findsOneWidget);
-
-    // Go to 'Settings'.
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
-    expect(find.text('Music'), findsOneWidget);
+    expect(find.text('Sound FX'), findsOneWidget);
+    expect(find.text('Vibrations'), findsOneWidget);
 
-    // Go back to main menu.
     await tester.tap(find.text('Back'));
     await tester.pumpAndSettle();
-
-    // Tap 'Play'.
     await tester.tap(find.text('Play'));
     await tester.pumpAndSettle();
-    expect(find.text('Select level'), findsOneWidget);
+    expect(find.text('Select category'), findsOneWidget);
 
-    // Tap level 1.
-    await tester.tap(find.text('Level #1'));
+    await tester.tap(find.text('Animals'));
     await tester.pumpAndSettle();
-
-    // Find the first level's "tutorial" text.
-    expect(find.text('Drag the slider to 5% or above!'), findsOneWidget);
+    expect(find.text('How to play'), findsOneWidget);
+    expect(
+      find.text('Hold phone landscape facing the describing team.'),
+      findsOneWidget,
+    );
   });
 }

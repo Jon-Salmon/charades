@@ -7,9 +7,12 @@ Feel free to contribute or report issues here on GitHub.
 
 # Development
 
-To run the app in debug mode:
+The project pins Flutter 3.50.4 through FVM. These commands install the pinned
+SDK and run the app in debug mode.
 
-    flutter run
+    fvm install
+    fvm flutter pub get
+    fvm flutter run
 
 
 ## Code organization
@@ -44,16 +47,19 @@ scheme that you prefer.
 
 ## Building for production
 
-To build the app for iOS (and open Xcode when finished):
+The iOS build targets iOS 15 or later. This command builds the app and opens
+the archive in Xcode.
 
 ```shell
-flutter build ipa && open build/ios/archive/Runner.xcarchive
+fvm flutter build ipa && open build/ios/archive/Runner.xcarchive
 ```
 
-To build the app for Android (and open the folder with the bundle when finished):
+The Android build requires JDK 17 or later and supports devices running
+Android 7.0 (API 24) or later. This command builds the bundle and opens its
+output folder.
 
 ```shell
-flutter build appbundle && open build/app/outputs/bundle/release
+fvm flutter build appbundle && open build/app/outputs/bundle/release
 ```
 
 
