@@ -1,0 +1,125 @@
+name: Android internal testing
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to Google Play internal testing (main branch only)
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ${{ inputs.publish && 'play-internal' || format('android-build-{0}', github.run_id) }}
+  cancel-in-progress: false
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: ${{ inputs.publish && 'play-internal' || 'android-build' }}
+    env:
+      PUBLISH: ${{ inputs.publish }}
+      ANDROID_NDK_VERSION: '28.2.13676358'
+    steps:
+      - name: Check publishing branch
+        if: inputs.publish
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            echo '::error::Select main to publish to Google Play.'
+            exit 1
+          fi
+
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Flutter from the FVM version pin
+        run: |
+          flutter_version=$(jq -er '.flutter' .fvmrc)
+          git clone --depth 1 --branch "$flutter_version" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      - name: Install Android SDK packages
+        run: sdkmanager 'platforms;android-35' 'platforms;android-36' "ndk;$ANDROID_NDK_VERSION"
+
+      - name: Analyze and test
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+
+      - name: Build Android App Bundle
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ inputs.publish && secrets.ANDROID_KEYSTORE_BASE64 || '' }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ inputs.publish && secrets.ANDROID_KEYSTORE_PASSWORD || '' }}
+          ANDROID_KEY_PASSWORD: ${{ inputs.publish && secrets.ANDROID_KEY_PASSWORD || '' }}
+        run: |
+          if [[ "$PUBLISH" == true ]]; then
+            for secret in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD; do
+              if [[ -z "${!secret}" ]]; then
+                echo "::error::Missing $secret in the play-internal environment."
+                exit 1
+              fi
+            done
+            umask 077
+            upload_keystore=$(mktemp "$RUNNER_TEMP/upload-keystore.XXXXXXXX")
+            trap 'rm -f "$upload_keystore" android/key.properties' EXIT
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$upload_keystore"
+            python3 - "$upload_keystore" <<'PY'
+          import os
+          import struct
+          import sys
+          from pathlib import Path
+
+          def properties_value(value):
+              # Java properties escapes preserve whitespace and special characters in passwords.
+              units = struct.iter_unpack('>H', value.encode('utf-16-be'))
+              return ''.join(f'\\u{unit:04x}' for (unit,) in units)
+
+          store_password = os.environ['ANDROID_KEYSTORE_PASSWORD']
+          properties = {
+              'storeFile': sys.argv[1],
+              'storePassword': store_password,
+              'keyAlias': 'upload',
+              'keyPassword': os.environ.get('ANDROID_KEY_PASSWORD') or store_password,
+          }
+          Path('android/key.properties').write_text(
+              ''.join(f'{key}={properties_value(value)}\n' for key, value in properties.items()),
+              encoding='ascii',
+          )
+          PY
+            unset ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_PASSWORD
+          fi
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION"
+          flutter build appbundle --release --no-pub
+
+      - name: Save bundle artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: charades-${{ inputs.publish && 'upload-signed' || 'debug-signed' }}-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+
+      - name: Publish to Google Play internal testing
+        if: inputs.publish
+        uses: r0adkll/upload-google-play@v1.1.3
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT }}
+          packageName: com.songbookpro.charades
+          releaseFiles: build/app/outputs/bundle/release/app-release.aab
+          track: internal
+          status: completed
